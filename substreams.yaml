@@ -1,0 +1,21 @@
+specVersion: v0.1.0
+package:
+  name: solana_transfer_extraction
+  version: v0.1.0
+
+protobuf:
+  files:
+    - output.proto
+  importPaths:
+    - ./proto
+
+modules:
+  - name: map_transfers
+    kind: map
+    initialBlock: 385870151
+    inputs:
+      - source: sf.solana.type.v1.Block
+    output:
+      type: proto:contract.v1.Transfers
+
+network: solana
